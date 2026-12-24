@@ -1,0 +1,15 @@
+Usage pricing can make every invoice a surprise.
+
+Seats make the bill predictable. Usage does not, unless you show spend.
+
+Before the switch, finance should be able to answer:
+
+1. Can a customer see this month's spend today?
+2. Who is told when spend jumps, and how soon?
+3. When an invoice is disputed, what do we show?
+
+If the answer to the third is "ask an engineer to query the database", every dispute becomes an engineering ticket.
+
+Which of these can you answer now?
+
+#UsageBasedPricing #Finance #SaaS

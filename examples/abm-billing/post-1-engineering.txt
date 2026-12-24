@@ -1,0 +1,15 @@
+A usage event is a financial record.
+
+Once you bill on it, your event pipeline is part of the invoice.
+
+Three things change:
+
+1. A retry must not count twice. Each event needs a key you can deduplicate on.
+2. Late events need a rule. Decide what happens after an invoice closes.
+3. Every line must trace back. A customer will ask which calls made up a charge.
+
+A useful test: take one line from last month and rebuild it from raw events.
+
+Where would that break first for you?
+
+#UsageBasedPricing #Billing #Engineering

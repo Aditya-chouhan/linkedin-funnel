@@ -70,6 +70,7 @@ flowchart TD
 | **Personal-Brand Second Brain** | Store your positioning, audience insights, proven receipts, tone, and visual brand rules in Git. | [Context architecture](context/README.md) |
 | **2D ICP Qualification Engine** | Score company and persona fit separately, with a rubric worksheet and a JSON output schema. | [Qualification guide](guides/qualification.md) |
 | **Deterministic CLI Suite** | Python CLI tools to score leads (`qualify.py`), generate weekly plans, draft posts, and verify the repository. | [`scripts/`](scripts/) |
+| **Worked ABM Example** | Three short posts for billing and monetization buyers at one fictional account, with who each targets and why. | [ABM post set](examples/abm-billing/README.md) |
 | **Consultative DM Framework** | Non-salesy conversation scripts to deliver assets, identify bottlenecks, and book calls. | [DM conversion](guides/dm-conversion.md) |
 | **Visual Architecture System** | Editable Excalidraw maps and system animations, plus a starter for 3D Three.js dioramas in [`skills/diorama-3d`](skills/diorama-3d/SKILL.md). | [`assets/`](assets/) |
 | **Automated Tests** | Unit tests for skill frontmatters, JSON files, asset hashes, the CLI and scoring logic. | [`tests/`](tests/) |
@@ -303,7 +304,7 @@ linkedin-funnel/
 ├── assets/                    # System maps, animations, and editable Excalidraw files
 ├── company/                   # ICP and buyer persona templates
 ├── context/                   # Personal-brand second brain (identity, voice, audience)
-├── examples/                  # Synthetic examples: prospect and calibration cases
+├── examples/                  # Synthetic examples: prospect, calibration cases, ABM posts
 ├── guides/                    # In-depth architectural guides (waterfall, DM, qualification)
 ├── linkedin_funnel/           # Python package (CLI, qualification, waterfall, validator)
 ├── scripts/                   # Deterministic Python CLI tools & verification scripts

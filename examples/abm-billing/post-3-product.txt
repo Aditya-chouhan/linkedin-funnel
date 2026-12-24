@@ -1,0 +1,17 @@
+Plan to change your first usage price.
+
+That is fine if the change is cheap.
+
+It is not cheap when the price lives in application code. Then each change is a release, and older customers need special cases.
+
+Keep three things separate:
+
+1. What you measure, such as minutes transcribed.
+2. What you charge for, which may be minutes or summaries.
+3. The price, set per plan and per start date.
+
+Then a new price can apply to new signups while existing contracts stay as they are.
+
+Today, is a price change an edit or a sprint?
+
+#Pricing #Monetization #ProductManagement
