@@ -27,6 +27,16 @@ class TestCLI(unittest.TestCase):
         self.assertIn("company_score", data)
         self.assertIn("fit_status", data)
 
+    def test_cli_qualify_sample_prospect_is_qualified(self):
+        """The README's qualify command scores the sample prospect with nothing missing."""
+        cmd = [sys.executable, "-m", "linkedin_funnel", "qualify", str(ROOT / "examples" / "prospect.example.json")]
+        res = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"CLI qualify failed: {res.stderr}")
+        data = json.loads(res.stdout)
+        self.assertEqual(data["fit_status"], "qualified")
+        self.assertEqual((data["company_score"], data["persona_score"]), (100.0, 90.0))
+        self.assertEqual(data["missing"], [])
+
     def test_cli_waterfall_subcommand(self):
         """Test 'python3 -m linkedin_funnel waterfall' produces a 7-day schedule."""
         cmd = [

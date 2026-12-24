@@ -52,7 +52,7 @@ claude "Inspect engagers on my recent LinkedIn post and preview ICP fit"
 Or run the local pipeline signal parser directly:
 
 ```bash
-python3 -m linkedin_funnel qualify --profile examples/decisions.json
+python3 -m linkedin_funnel qualify examples/prospect.example.json
 ```
 
 ---

@@ -23,7 +23,7 @@ For the initial runtime initialization:
 
 3. **Calibrate Pipeline Rubric**:
    - Verify company parameters and persona scoring rules in `company/` (`company_rubric.json`, `persona_rubric.json`).
-   - Run sample qualification test: `linkedin-funnel qualify --profile examples/decisions.json`
+   - Run sample qualification test: `linkedin-funnel qualify examples/prospect.example.json`
 
 4. **Sequence Orchestration & Activation**:
    - Review draft schedule with `linkedin-funnel waterfall`.

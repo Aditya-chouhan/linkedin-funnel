@@ -68,11 +68,11 @@ flowchart TD
 | **50 Agent Skills** | Modular, drop-in instructions for research, copywriting, 3D dioramas, video editing, qualification, and outreach. | [Browse all 50 skills](skills/README.md) |
 | **The Content Waterfall** | Turn 1 core technical thesis a week into 10+ high-leverage assets across LinkedIn, X, and newsletters. | [Waterfall guide](guides/content-waterfall.md) |
 | **Personal-Brand Second Brain** | Store your positioning, audience insights, proven receipts, tone, and visual brand rules in Git. | [Context architecture](context/README.md) |
-| **2D ICP Qualification Engine** | Score prospect company and persona fit separately using strict rubrics and JSON schemas. | [Qualification guide](guides/qualification.md) |
-| **Deterministic CLI Suite** | Python CLI tools to score leads (`qualify.py`), generate weekly plans, and validate schemas. | [`scripts/`](scripts/) |
+| **2D ICP Qualification Engine** | Score company and persona fit separately, with a rubric worksheet and a JSON output schema. | [Qualification guide](guides/qualification.md) |
+| **Deterministic CLI Suite** | Python CLI tools to score leads (`qualify.py`), generate weekly plans, draft posts, and verify the repository. | [`scripts/`](scripts/) |
 | **Consultative DM Framework** | Non-salesy conversation scripts to deliver assets, identify bottlenecks, and book calls. | [DM conversion](guides/dm-conversion.md) |
-| **Visual Architecture System** | Editable Excalidraw maps, 3D Three.js dioramas, and system animations. | [`assets/`](assets/) |
-| **Full Automated Test Suite** | 100% test coverage for skill frontmatters, JSON schemas, asset hashes, and scoring logic. | [`tests/`](tests/) |
+| **Visual Architecture System** | Editable Excalidraw maps and system animations, plus a starter for 3D Three.js dioramas in [`skills/diorama-3d`](skills/diorama-3d/SKILL.md). | [`assets/`](assets/) |
+| **Automated Tests** | Unit tests for skill frontmatters, JSON files, asset hashes, the CLI and scoring logic. | [`tests/`](tests/) |
 
 ---
 
@@ -206,25 +206,29 @@ supporting LinkedIn posts and architecture flowchart.
 
 ## Deterministic CLI Tools & Python Package
 
-The project is packaged as a standard Python module and CLI (`linkedin-funnel`). You can install it locally in editable mode:
+The project is packaged as a standard Python module and CLI (`linkedin-funnel`). It needs Python 3.10+. Install it in a virtual environment:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e .
 ```
 
+Without installing, `python3 -m linkedin_funnel <command>` does the same from the repository root.
+
 ### 1. ICP Qualification CLI
-Evaluate prospective leads deterministically against `templates/icp-rubric.md` and validate with `templates/qualification-output.schema.json`:
+Score a prospect record with the fixed rules in `linkedin_funnel/qualification.py`. The output follows the shape in `templates/qualification-output.schema.json`. The scorer does not read your rubric files; `templates/icp-rubric.md` is a worksheet for people and prompts.
 
 ```bash
-linkedin-funnel qualify examples/qualification-decisions.json
+linkedin-funnel qualify examples/prospect.example.json
 # or via standalone script:
-python3 scripts/qualify.py examples/qualification-decisions.json
+python3 scripts/qualify.py examples/prospect.example.json
 ```
 
 Output:
 ```json
 {
-  "company_score": 90.0,
+  "company_score": 100.0,
   "persona_score": 90.0,
   "company_disqualified": false,
   "persona_disqualified": false,
@@ -282,9 +286,9 @@ python3 -m unittest discover tests -v
 Verification covers:
 - All 50 skills have valid YAML frontmatters matching `skills/catalog.json`.
 - `.agents/skills` and `.claude/skills` symlinks resolve correctly.
-- All JSON files match Draft-07 schemas.
+- JSON files parse, and the qualification schema declares the expected fields.
 - Deterministic qualification engine scores properly across edge cases.
-- All asset SHA-256 hashes match `assets/manifest.json`.
+- Every asset listed in `assets/manifest.json` matches its SHA-256 hash.
 - Unified CLI subcommands execute with zero exit codes.
 
 ---
@@ -299,7 +303,7 @@ linkedin-funnel/
 ├── assets/                    # System maps, animations, and editable Excalidraw files
 ├── company/                   # ICP and buyer persona templates
 ├── context/                   # Personal-brand second brain (identity, voice, audience)
-├── examples/                  # Synthetic calibration data & test cases
+├── examples/                  # Synthetic examples: prospect and calibration cases
 ├── guides/                    # In-depth architectural guides (waterfall, DM, qualification)
 ├── linkedin_funnel/           # Python package (CLI, qualification, waterfall, validator)
 ├── scripts/                   # Deterministic Python CLI tools & verification scripts

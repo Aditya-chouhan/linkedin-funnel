@@ -15,4 +15,4 @@ if __name__ == "__main__":
     if not success:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
-    print("Template OK: 50 skills, discovery links, local links, 12 JSON files and 7 asset hashes")
+    print("Template OK: 50 skills, discovery links, local links, 13 JSON files and 7 asset hashes")

@@ -1,0 +1,11 @@
+{
+  "full_name": "Example Person (synthetic)",
+  "title": "Chief Executive Officer",
+  "headline": "Founder & CEO at Example SaaS Ltd",
+  "company": {
+    "name": "Example SaaS Ltd (synthetic)",
+    "employee_count": 45,
+    "industry": "Enterprise Software",
+    "business_model": "B2B SaaS"
+  }
+}

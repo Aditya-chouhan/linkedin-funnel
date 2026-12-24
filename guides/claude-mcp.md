@@ -76,10 +76,10 @@ The repository provides a fast, standalone CLI that Claude Code calls during aut
 python3 -m linkedin_funnel verify
 
 # Score and qualify an inbound candidate
-python3 -m linkedin_funnel qualify --profile examples/decisions.json
+python3 -m linkedin_funnel qualify examples/prospect.example.json
 
 # Generate a 7-day content waterfall schedule
-python3 -m linkedin_funnel waterfall --topic "B2B AI Pipeline Engineering"
+python3 -m linkedin_funnel waterfall "B2B AI Pipeline Engineering"
 ```
 
 ---
