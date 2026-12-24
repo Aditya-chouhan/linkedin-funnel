@@ -32,12 +32,12 @@ def generate_linkedin_post(
         if format_type == "waterfall":
             hook = custom_hook or "Most content creates vanity impressions, not pipeline."
             diagnosis = (
-                "You spend 20 hours a week writing across five channels, get a handful of likes from peers, "
-                "and exactly zero qualified inbound sales conversations.\n\n"
-                "The problem isn't your work ethic. It's the absence of a content waterfall."
+                "Writing separately for every channel takes the whole week, and likes from peers "
+                "are not sales conversations.\n\n"
+                "A content waterfall starts from one source and cuts it for each channel."
             )
             pillars_data = [
-                {"title": "The Single-Video Trunk", "desc": "1 high-density 4K video/week answers the core ICP objections directly on tape."},
+                {"title": "The Single-Video Trunk", "desc": "One video a week answers your buyers' main objections on tape."},
                 {"title": "The 3 Core Roots", "desc": "Extract raw media clips, the core logical framework, and the timestamped transcript."},
                 {"title": "Multi-Channel Splintering", "desc": "Repurpose into LinkedIn carousels, X longform essays, a deep newsletter, and YouTube shorts."},
                 {"title": "Inbound Lead Conversion", "desc": "Auto-enroll content engagers into consultative, chapter-based DM conversations."},
@@ -45,9 +45,9 @@ def generate_linkedin_post(
         elif format_type == "benchmark":
             hook = custom_hook or "Cold outbound didn't die. 1-dimensional filters did."
             diagnosis = (
-                "Traditional sales teams blast 10,000 cold emails based on job titles alone, burn their domains, "
-                "and wonder why reply rates are sub-0.5%.\n\n"
-                "Here is the exact qualification architecture we implemented to reach 14% meeting conversion."
+                "A job title alone says nothing about whether the company can buy or whether this "
+                "person owns the problem.\n\n"
+                "Here is a way to score both before anyone gets a message."
             )
             pillars_data = [
                 {"title": "Company Fit Scoring (0-100)", "desc": "Evaluate headcount velocity, B2B SaaS model, and active tech stack requirements."},
@@ -58,23 +58,22 @@ def generate_linkedin_post(
         else: # teardown or release
             hook = custom_hook or f"Most B2B systems break because they lack an engineered funnel."
             diagnosis = (
-                "You spend hours drafting posts, get 5,000 views, a handful of likes from peers, "
-                "and exactly zero qualified sales conversations.\n\n"
-                f"The issue isn't the algorithm. Over the past few weeks, we codified the entire {topic} system—"
-                "and just open-sourced the full codebase and architecture for free."
+                "Posting without a system leaves you guessing which views could ever become "
+                "a sales conversation.\n\n"
+                f"I put the {topic} system into code and open-sourced it."
             )
             pillars_data = [
                 {"title": "The Content Waterfall Architecture", "desc": "Turn 1 core technical thesis a week into 10+ cross-channel assets without burning out."},
                 {"title": "50 Standalone Agent Skills", "desc": "Pre-built modular agent instructions for Claude Code, Codex, and Antigravity covering research, 3D dioramas, editing, and copywriting."},
                 {"title": "2D Deterministic ICP Qualification Engine", "desc": "Scores every post engager across Company Fit (0-100) and Persona Fit (0-100). Only accounts hitting >= 70 on both gates get routed to outreach."},
-                {"title": "Consultative DM Conversion Loops", "desc": "Non-salesy conversation frameworks and automated keyword-to-delivery workflows that deliver value upfront and book discovery calls."},
-                {"title": "Production Python Package & CLI", "desc": "Includes `linkedin-funnel` CLI, full unit test suite (100% pass), and GitHub Actions CI."},
+                {"title": "Consultative DM Conversion Loops", "desc": "Non-salesy conversation frameworks and automated keyword-to-delivery workflows that deliver value upfront and offer a call when it is useful."},
+                {"title": "Production Python Package & CLI", "desc": "Includes `linkedin-funnel` CLI, unit tests and GitHub Actions CI."},
             ]
     else:
         hook = custom_hook or f"The real bottleneck in {topic} isn't effort. It's system design."
         diagnosis = (
             f"Most teams try to solve {topic} by throwing more hours at manual tasks.\n\n"
-            "Here is the engineered system architecture we built to automate it completely."
+            "Here is a system architecture for the repeatable parts of it."
         )
         pillars_data = pillars
 
